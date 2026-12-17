@@ -10,3 +10,6 @@ venv/
 # Environment Variables
 .env
 .env.*
+db.sqlite3
+Patient/migrations/*
+!Patient/migrations/__init__.py
