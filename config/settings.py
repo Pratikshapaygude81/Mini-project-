@@ -43,7 +43,8 @@ INSTALLED_APPS = [
 THIRDPARTY_APPS=[
     'rest_framework',
     'rest_framework_simplejwt',
-    'drf_spectacular'
+    'drf_spectacular',
+    'rest_framework_simplejwt.token_blacklist',
 ]
 LOCAL_APP=[
     'Patient.apps.PatientConfig'
@@ -167,4 +168,5 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'JWT Authentication with Email OTP Verification',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
 }

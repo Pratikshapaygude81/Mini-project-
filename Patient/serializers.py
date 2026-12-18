@@ -51,3 +51,11 @@ class VerifyOTPSerializer(serializers.Serializer):
                 "OTP must contain only 6 digits"
             )
         return value
+
+class ProfileUploadSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=CustomUser
+        fields=['profile_picture','resume']
+
+class LogoutSerializer(serializers.Serializer):
+    refresh=serializers.CharField(required=True)
