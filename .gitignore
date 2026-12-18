@@ -13,3 +13,5 @@ venv/
 db.sqlite3
 Patient/migrations/*
 !Patient/migrations/__init__.py
+profile_pictures/
+resumes/

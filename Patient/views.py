@@ -9,6 +9,10 @@ from .otp_service import create_and_send_otp
 from .serializers import VerifyOTPSerializer
 from .otp_service import verify_otp
 from .models import CustomUser
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.parsers import MultiPartParser, FormParser
+from .serializers import ProfileUploadSerializer,LogoutSerializer
+from rest_framework_simplejwt.exceptions import TokenError
 # Create your views here.
 class RegisterView(generics.CreateAPIView):
     serializer_class=Registrationserializer
@@ -116,3 +120,39 @@ class VerifyOTPView(generics.GenericAPIView):
         "refresh": str(refresh),
         "access": str(refresh.access_token)
     }, status=status.HTTP_200_OK)
+
+class ProfileUploadView(generics.UpdateAPIView):
+    serializer_class=ProfileUploadSerializer
+    permission_class=[IsAuthenticated]
+    parser_classes=[MultiPartParser,FormParser]
+
+    def get_object(self):
+        return self.request.user
+
+class LogoutView(generics.GenericAPIView):
+    serializer_class=LogoutSerializer
+    permission_class=[IsAuthenticated]
+
+    def post(self,request):
+        serializer=self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        refresh_token=serializer.validated_data['refresh']
+
+        try:
+            token=RefreshToken(refresh_token)
+
+            if str(token['user_id'])!=str(request.user.id):
+                return Response({
+                    "message":"Invalid Refresh Token"
+                },
+                status=status.HTTP_400_BAD_REQUEST
+                )
+            token.blacklist()
+            return Response({
+                "message":"Logout Successfull"
+            },status=status.HTTP_205_RESET_CONTENT)
+
+        except TokenError:
+            return Response({
+                "message":"Invalid or expired refresh token"
+            }, status=status.HTTP_400_BAD_REQUEST)

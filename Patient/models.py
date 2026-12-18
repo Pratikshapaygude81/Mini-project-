@@ -39,6 +39,17 @@ class CustomUser(AbstractUser):
         null=True,
         blank=True
     )
+    profile_picture = models.ImageField(
+    upload_to='profile_pictures/',
+    null=True,
+    blank=True
+    )
+
+    resume = models.FileField(
+    upload_to='resumes/',
+    null=True,
+    blank=True
+)
     objects = CustomUserManager()
     USERNAME_FIELD="email"
     REQUIRED_FIELDS=[]
